@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nguyễn Hải Long | Dấu Ấn Kỷ Nguyên Số</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+    
+    <style>
+        /*
+        ==========================================================================
+           FOREST GREEN & CHARCOAL THEME - NGUYỄN HẢI LONG (LỊCH SỬ - USSH)
+           Hài hòa với nền núi rừng, cáp treo xanh lá và áo sweater đen
+        ==========================================================================
+        */
+        :root {
+            /* Nền Gradient Xám sương & Xanh lá rừng rất nhạt */
+            --bg-body-start: #F2F7F4;
+            --bg-body-end: #E0ECE4;
+            
+            /* Tấm kính mờ (Thẻ) sáng màu */
+            --bg-card: rgba(255, 255, 255, 0.72);
+            --glass-border: rgba(255, 255, 255, 0.92);
+            --glass-border-hover: rgba(31, 111, 74, 0.45);
+            
+            /* Bảng màu chữ rõ nét, nam tính */
+            --text-main: #1F2925;
+            --text-muted: #4C5D55;
+            
+            /* Màu nhấn (Xanh lá rừng & Xám đá) */
+            --accent-light: #1F6F4A;
+            --accent-orange: #2E8B63;
+            --accent-gradient: linear-gradient(90deg, #1B4332, #2D8A60);
+            
+            /* Bóng đổ bồng bềnh */
+            --shadow-soft: 0 10px 30px rgba(27, 67, 50, 0.08);
+            --shadow-hover: 0 15px 40px rgba(27, 67, 50, 0.18);
+            
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            --transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: linear-gradient(135deg, var(--bg-body-start) 0%, var(--bg-body-end) 100%);
+            background-attachment: fixed;
+            color: var(--text-main); 
+            line-height: 1.6; 
+            scroll-behavior: smooth; 
+            overflow-x: hidden;
+        }
+
+        /* TẠO HIỆU ỨNG ÁNH SÁNG MỜ ẢO PHÍA SAU */
+        body::before {
+            content: ''; position: fixed; top: -10%; left: -10%; width: 50vw; height: 50vw;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.85) 0%, transparent 70%);
+            z-index: -2; pointer-events: none;
+        }
+
+        /* HỌA TIẾT TRANG TRÍ (ĐÁ BÓNG, CHẠY BỘ, NGHE NHẠC, LỊCH SỬ) */
+        .decor-item {
+            position: fixed; z-index: -1; opacity: 0.55;
+            animation: float-around 20s ease-in-out infinite alternate;
+            pointer-events: none;
+        }
+        @keyframes float-around {
+            0% { transform: translateY(0) translateX(0) rotate(0deg); }
+            50% { transform: translateY(-20px) translateX(15px) rotate(10deg); }
+            100% { transform: translateY(15px) translateX(-15px) rotate(-10deg); }
+        }
+
+        /* NAVBAR */
+        .navbar { 
+            display: flex; justify-content: space-between; align-items: center; 
+            padding: 15px 40px; background: rgba(255, 255, 255, 0.78); 
+            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            position: sticky; top: 0; z-index: 100; 
+            border-bottom: 1px solid var(--glass-border); 
+        }
+        .nav-brand { font-size: 20px; font-weight: 800; color: var(--text-main); letter-spacing: 1px; white-space: nowrap; }
+        .nav-brand span { color: var(--accent-light); }
+        .nav-links { display: flex; gap: 26px; list-style: none; flex-wrap: wrap; }
+        .nav-links a { font-size: 13.5px; font-weight: 700; color: var(--text-muted); text-decoration: none; transition: var(--transition); text-transform: uppercase; letter-spacing: 1px; white-space: nowrap; }
+        .nav-links a:hover, .nav-links a.active { color: var(--accent-light); }
+
+        /* BỐ CỤC CHUNG */
+        .container { max-width: 1200px; margin: 40px auto; padding: 0 20px; display: flex; flex-direction: column; gap: 40px; }
+        
+        .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
+        .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+        /* HERO SECTION */
+        .hero-grid { display: grid; grid-template-columns: 350px 1fr; gap: 40px; align-items: center; }
+
+        /* Glass Card Chung */
+        .glass-card {
+            background: var(--bg-card); 
+            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border); 
+            border-radius: var(--radius-lg); 
+            box-shadow: var(--shadow-soft); 
+            transition: var(--transition);
+        }
+
+        .id-card { overflow: hidden; }
+        .id-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); border-color: var(--glass-border-hover); }
+        
+        .avatar-box { position: relative; height: 350px; width: 100%; overflow: hidden; }
+        .avatar-box img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; transition: transform 0.6s ease; }
+        .id-card:hover .avatar-box img { transform: scale(1.05); }
+        
+        .status-badge { 
+            position: absolute; bottom: 15px; left: 15px; background: rgba(255, 255, 255, 0.95); 
+            backdrop-filter: blur(10px); padding: 8px 16px; border-radius: 20px; 
+            font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 8px; color: var(--text-main);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+        .status-badge .dot { width: 10px; height: 10px; background: var(--accent-light); border-radius: 50%; box-shadow: 0 0 10px var(--accent-light); }
+        
+        .id-info { padding: 25px; }
+        .id-info h1 { font-size: 26px; color: var(--accent-light); margin-bottom: 5px; line-height: 1.2; }
+        .id-info .role { font-size: 14px; color: var(--text-muted); font-weight: 600; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px; }
+        .id-info ul { list-style: none; border-top: 1px solid rgba(0,0,0,0.06); padding-top: 20px; }
+        .id-info li { font-size: 13px; color: var(--text-main); margin-bottom: 12px; display: flex; align-items: center; gap: 10px; font-weight: 600; }
+
+        /* Bản tuyên ngôn */
+        .hero-vision { padding: 20px 0; }
+        .pills { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+        .pill-blue { background: rgba(45, 138, 96, 0.14); color: #1B4332; padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; border: 1px solid rgba(45, 138, 96, 0.3); }
+        .pill-red { background: rgba(31, 41, 37, 0.08); color: var(--text-main); padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; border: 1px solid rgba(31, 41, 37, 0.18); }
+        
+        .hero-vision h2 { font-size: 42px; color: var(--text-main); margin-bottom: 25px; line-height: 1.3; font-weight: 800; }
+        .text-gradient { background: var(--accent-gradient); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+        
+        .hero-vision p { font-size: 15px; color: var(--text-muted); line-height: 1.8; margin-bottom: 18px; text-align: justify; font-weight: 500; }
+
+        /* Nút bấm */
+        .actions { display: flex; flex-wrap: wrap; gap: 15px; margin-top: 30px; }
+        .btn-primary {
+            background: var(--accent-gradient); color: #FFF; padding: 14px 28px; 
+            border-radius: 30px; font-size: 13px; font-weight: 800; text-decoration: none; 
+            transition: var(--transition); box-shadow: 0 8px 20px rgba(27, 67, 50, 0.25); letter-spacing: 1px;
+        }
+        .btn-primary:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 12px 25px rgba(27, 67, 50, 0.38); color: #FFF; }
+        .btn-outline {
+            background: rgba(255, 255, 255, 0.85); color: var(--text-main); padding: 14px 28px; 
+            border-radius: 30px; border: 1px solid var(--accent-light); font-size: 13px; font-weight: 700; 
+            text-decoration: none; transition: var(--transition); letter-spacing: 1px;
+        }
+        .btn-outline:hover { background: var(--accent-light); color: #FFF; transform: translateY(-3px); }
+
+        /* HOBBIES SECTION */
+        .section-heading { font-size: 15px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; margin-bottom: 20px; letter-spacing: 1px; display: flex; align-items: center; gap: 8px; }
+        .section-heading span { color: var(--accent-light); font-size: 20px; }
+
+        .hobbies-card {
+            padding: 36px 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        .hobbies-story {
+            font-size: 15.5px;
+            color: var(--text-main);
+            line-height: 1.85;
+            text-align: justify;
+            font-weight: 500;
+            padding: 20px 24px;
+            background: rgba(242, 247, 244, 0.86);
+            border-radius: var(--radius-md);
+            border-left: 4px solid var(--accent-light);
+        }
+        .hobbies-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        .hobby-item {
+            background: rgba(255, 255, 255, 0.82);
+            border: 1px solid rgba(31, 111, 74, 0.16);
+            border-radius: var(--radius-md);
+            padding: 20px 22px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            transition: var(--transition);
+        }
+        .hobby-item:hover {
+            transform: translateY(-4px);
+            background: #FFF;
+            border-color: var(--glass-border-hover);
+            box-shadow: var(--shadow-soft);
+        }
+        .hobby-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: rgba(31, 111, 74, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+        .hobby-item h4 {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 3px;
+        }
+        .hobby-item p {
+            font-size: 13px;
+            color: var(--text-muted);
+            font-weight: 600;
+            line-height: 1.45;
+        }
+
+        /* MODULES GRID */
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        
+        .module-card { padding: 30px; position: relative; display: flex; flex-direction: column; gap: 12px; cursor: pointer; z-index: 1; }
+        .module-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); border-color: var(--glass-border-hover); background: rgba(255, 255, 255, 0.94); }
+        
+        .watermark {
+            position: absolute; top: 15px; left: 25px; font-size: 60px; 
+            font-weight: 800; color: rgba(27, 67, 50, 0.04); line-height: 1; z-index: 0;
+            transition: var(--transition);
+        }
+        .module-card:hover .watermark { color: rgba(31, 111, 74, 0.12); transform: scale(1.05) translateX(5px); }
+        
+        .card-header { display: flex; justify-content: flex-end; z-index: 2; margin-bottom: 10px; }
+        .status-pill { background: rgba(31, 111, 74, 0.1); color: var(--accent-light); font-size: 11px; font-weight: 800; padding: 6px 12px; border-radius: 20px; letter-spacing: 0.5px; border: 1px solid rgba(31, 111, 74, 0.22); }
+        
+        .module-title { font-size: 18px; color: var(--text-main); font-weight: 800; z-index: 2; margin-top: 5px; }
+        .module-desc { font-size: 14px; color: var(--text-muted); line-height: 1.65; z-index: 2; flex-grow: 1; text-align: justify; }
+        
+        .btn-detail { background: none; border: none; color: var(--text-main); font-weight: 700; font-size: 13px; text-align: left; cursor: pointer; z-index: 2; transition: var(--transition); padding: 0; font-family: inherit; }
+        .module-card:hover .btn-detail { color: var(--accent-light); transform: translateX(5px); }
+
+        /* CLOUD DRAWER */
+        .pod { padding: 40px; }
+        .pod-title { font-size: 14px; color: var(--text-muted); text-transform: uppercase; margin-bottom: 5px; font-weight: 800; letter-spacing: 1px; }
+        .pod-title span { color: var(--accent-light); font-size: 18px; }
+        .pod-subtitle { font-size: 22px; margin-bottom: 25px; color: var(--text-main); font-weight: 800; }
+
+        .file-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .file-btn { 
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            padding: 18px; background: rgba(255,255,255,0.75); border: 1px dashed rgba(31, 111, 74, 0.42); 
+            border-radius: var(--radius-md); font-size: 14px; font-weight: 700; 
+            color: var(--text-main); transition: var(--transition); text-decoration: none;
+        }
+        .file-btn:hover { 
+            background: rgba(31, 111, 74, 0.1); border-style: solid; border-color: var(--accent-light); 
+            color: var(--accent-light); box-shadow: var(--shadow-hover); transform: translateY(-3px);
+        }
+
+        /* PHẦN KẾT */
+        .conclusion-box {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+            border-radius: var(--radius-lg);
+            padding: 60px 40px;
+            text-align: center;
+            border: 1px dashed var(--accent-light);
+            box-shadow: var(--shadow-soft);
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+        .conclusion-box h2 {
+            font-family: 'Lora', serif;
+            font-size: 36px;
+            color: var(--text-main);
+            margin-bottom: 25px;
+            font-style: italic;
+            font-weight: 700;
+        }
+        .conclusion-box p {
+            font-size: 16px;
+            color: var(--text-muted);
+            max-width: 800px;
+            margin: 0 auto 15px auto;
+            line-height: 1.8;
+            font-weight: 500;
+            text-align: justify;
+        }
+        .conclusion-box .signature {
+            margin-top: 30px;
+            font-size: 22px;
+            color: var(--accent-light);
+            font-family: 'Lora', serif;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        /* MODAL CHI TIẾT */
+        .modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(18, 32, 26, 0.55); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+        .modal-content { 
+            background: rgba(255, 255, 255, 0.98); border: 1px solid var(--glass-border-hover);
+            margin: 5% auto; padding: 40px; border-radius: var(--radius-lg); width: 90%; max-width: 700px; 
+            box-shadow: 0 25px 50px rgba(0,0,0,0.18); position: relative; animation: modalPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); max-height: 85vh; overflow-y: auto;
+        }
+        @keyframes modalPop { 0% { transform: scale(0.9); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+        
+        .close-btn { position: absolute; right: 30px; top: 30px; width: 32px; height: 32px; background: rgba(0,0,0,0.06); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: bold; color: var(--accent-light); cursor: pointer; transition: var(--transition); border: none; }
+        .close-btn:hover { background: var(--accent-light); color: #FFF; transform: rotate(90deg); }
+
+        .modal-sub { font-size: 13px; color: var(--accent-light); font-weight: 800; margin-bottom: 5px; text-transform: uppercase; }
+        .modal-main-title { font-size: 26px; color: var(--text-main); margin-bottom: 5px; font-weight: 800; padding-right: 36px; }
+        .modal-context { font-size: 14px; color: var(--text-muted); margin-bottom: 26px; padding-bottom: 18px; border-bottom: 1px solid rgba(0,0,0,0.06); }
+
+        .log-title { font-size: 14px; font-weight: 800; margin-bottom: 15px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+        .log-item { background: rgba(242, 247, 244, 0.9); border: 1px solid rgba(31, 111, 74, 0.12); padding: 16px 20px; border-radius: 12px; margin-bottom: 12px; font-size: 14.5px; color: var(--text-main); line-height: 1.65; transition: var(--transition); border-left: 4px solid var(--accent-light); text-align: justify; }
+        .log-item:hover { background: #FFF; border-color: rgba(31, 111, 74, 0.45); box-shadow: var(--shadow-soft); }
+        .modal-pdf-row { margin-top: 20px; display: flex; justify-content: flex-end; }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .navbar { padding: 14px 20px; flex-wrap: wrap; gap: 10px; justify-content: center; }
+            .nav-links { gap: 14px; flex-wrap: wrap; justify-content: center; }
+            .nav-links a { font-size: 12.5px; }
+            .hero-grid, .hobbies-grid, .grid-3, .file-grid { grid-template-columns: 1fr; }
+            .hobbies-card { padding: 26px 20px; }
+            .hobbies-story { padding: 16px 18px; font-size: 14.8px; }
+            .avatar-box { height: 350px; }
+            .hero-vision h2 { font-size: 32px; }
+            .conclusion-box { padding: 40px 20px; }
+            .decor-item { opacity: 0.25; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ĐỒ HỌA TRANG TRÍ THEO SỞ THÍCH: ĐÁ BÓNG, CHẠY BỘ, NGHE NHẠC & NGÀNH LỊCH SỬ -->
+    <div class="decor-item" style="top: 10%; left: 7%; font-size: 42px; animation-duration: 16s;">⚽</div>
+    <div class="decor-item" style="top: 22%; right: 9%; font-size: 46px; animation-duration: 20s; animation-delay: -3s;">🎧</div>
+    <div class="decor-item" style="top: 60%; left: 4%; font-size: 40px; animation-duration: 18s; animation-delay: -7s;">🏃</div>
+    <div class="decor-item" style="top: 80%; right: 12%; font-size: 42px; animation-duration: 22s; animation-delay: -5s;">🎵</div>
+    <div class="decor-item" style="top: 15%; left: 45%; font-size: 34px; animation-duration: 17s; animation-delay: -2s;">👟</div>
+    <div class="decor-item" style="top: 50%; right: 4%; font-size: 38px; animation-duration: 25s; opacity: 0.45;">📜</div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-brand">HẢI LONG<span>.</span></div>
+        <ul class="nav-links">
+            <li><a href="#hero" class="active">Giới thiệu</a></li>
+            <li><a href="#hobbies">Sở thích</a></li>
+            <li><a href="#modules">Hành trình 6 tuần</a></li>
+            <li><a href="#cloud">Lưu trữ</a></li>
+            <li><a href="#conclusion">Lời kết</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        
+        <!-- HERO SECTION -->
+        <section id="hero" class="hero-grid fade-up">
+            <!-- Thẻ ID -->
+            <div class="id-card glass-card">
+                <div class="avatar-box">
+                    <img src="avatar.jpg" alt="Nguyễn Hải Long">
+                    <div class="status-badge"><span class="dot"></span> K70 Lịch sử • USSH</div>
+                </div>
+                <div class="id-info">
+                    <h1>Nguyễn Hải Long</h1>
+                    <p class="role">Sinh viên ngành Lịch sử</p>
+                    <ul>
+                        <li>🎓 ĐH Khoa học Xã hội và Nhân văn</li>
+                        <li>🆔 Mã SV: 25030885</li>
+                        <li>⚽ Đá bóng, chạy bộ &amp; nghe nhạc</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Giới thiệu & Định hướng -->
+            <div class="hero-vision">
+                <div class="pills">
+                    <span class="pill-blue">VNU-USSH</span>
+                    <span class="pill-red">⚽ Đá bóng &amp; Chạy bộ</span>
+                    <span class="pill-blue">🎧 Nghe nhạc</span>
+                    <span class="pill-red">📜 Lịch sử Đảng</span>
+                </div>
+                <h2>Kết Nối Tư Liệu Lịch Sử <br>&amp; <span class="text-gradient">Kỹ Năng Số</span></h2>
+                <p>Xin chào! Mình là Nguyễn Hải Long, sinh viên lớp K70 ngành Lịch sử tại Trường Đại học Khoa học Xã hội và Nhân văn (ĐHQGHN). Mình có định hướng đạt GPA loại giỏi qua các kỳ học, tìm hiểu sâu chuyên ngành Lịch sử Đảng và phấn đấu trở thành giảng viên chuyên ngành này.</p>
+                <p>Để đạt được mục tiêu đó, mình tập trung rèn luyện phương pháp nghiên cứu vững chắc, thành thạo kỹ năng tìm kiếm và kiểm chứng tư liệu trên môi trường số, đồng thời ứng dụng AI như một công cụ hỗ trợ học tập hiệu quả mà vẫn giữ được tư duy độc lập và phản biện. Portfolio này ghi lại quá trình làm chủ kỹ năng số, hệ thống hóa sản phẩm cá nhân để dễ chia sẻ, lưu trữ và theo dõi sự tiến bộ qua từng học phần.</p>
+                <div class="actions">
+                    <a href="#modules" class="btn-primary">KHÁM PHÁ HÀNH TRÌNH</a>
+                    <a href="#cloud" class="btn-outline">XEM BÁO CÁO DỰ ÁN</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- SỞ THÍCH CÁ NHÂN -->
+        <section id="hobbies" class="fade-up">
+            <h3 class="section-heading"><span>🎧</span> SỞ THÍCH CÁ NHÂN</h3>
+            <div class="hobbies-card glass-card">
+                <p class="hobbies-story">
+                    Mình có sở thích đá bóng, chạy bộ và nghe nhạc. Đây không chỉ là những hoạt động giúp mình giải trí mà còn là cách để cân bằng cuộc sống, giải tỏa căng thẳng sau những giờ học tập áp lực. Đá bóng giúp mình rèn luyện tinh thần đồng đội, sự kiên trì và khả năng phối hợp với mọi người. Chạy bộ giúp mình cải thiện sức khỏe, thư giãn đầu óc và có thêm thời gian suy nghĩ, nhìn nhận lại những vấn đề trong học tập. Bên cạnh đó, nghe nhạc là cách giúp mình lấy lại tinh thần, giảm bớt mệt mỏi và tạo cảm hứng để tiếp tục học tập. Mình tin rằng việc duy trì những sở thích này sẽ giúp bản thân có sức khỏe tốt, tinh thần tích cực và động lực để theo đuổi những mục tiêu học tập lâu dài.
+                </p>
+                <div class="hobbies-grid">
+                    <div class="hobby-item">
+                        <div class="hobby-icon" aria-hidden="true">⚽</div>
+                        <div>
+                            <h4>Đá bóng</h4>
+                            <p>Tinh thần đồng đội, sự kiên trì &amp; phối hợp</p>
+                        </div>
+                    </div>
+                    <div class="hobby-item">
+                        <div class="hobby-icon" aria-hidden="true">🏃</div>
+                        <div>
+                            <h4>Chạy bộ</h4>
+                            <p>Cải thiện sức khỏe, thư giãn &amp; suy ngẫm</p>
+                        </div>
+                    </div>
+                    <div class="hobby-item">
+                        <div class="hobby-icon" aria-hidden="true">🎧</div>
+                        <div>
+                            <h4>Nghe nhạc</h4>
+                            <p>Lấy lại tinh thần, giảm mệt mỏi &amp; cảm hứng</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MODULES (NHẬT KÝ 6 TUẦN) -->
+        <section id="modules" class="fade-up">
+            <h3 class="section-heading"><span>✨</span> BƯỚC CHÂN CHUYỂN ĐỔI SỐ</h3>
+            
+            <div class="grid-3">
+                <div class="module-card glass-card" onclick="openModal('w1')">
+                    <div class="watermark">01</div>
+                    <div class="card-header"><span class="status-pill">TUẦN 1</span></div>
+                    <h4 class="module-title">Tổ chức không gian số</h4>
+                    <p class="module-desc">Làm chủ File Explorer trên ổ data (D:), tạo thư mục ThucHanh_NguyenHaiLong, thực hành sao chép, di chuyển, xóa và khôi phục từ Thùng rác.</p>
+                    <button class="btn-detail" type="button">Xem chi tiết →</button>
+                </div>
+
+                <div class="module-card glass-card" onclick="openModal('w2')">
+                    <div class="watermark">02</div>
+                    <div class="card-header"><span class="status-pill">TUẦN 2</span></div>
+                    <h4 class="module-title">Thẩm định tư liệu lịch sử</h4>
+                    <p class="module-desc">Tìm kiếm và đánh giá 12 nguồn học thuật (Cambridge UP, Cold War History, Diplomatic History...) về mâu thuẫn Liên Xô – Trung Quốc giai đoạn 1956–1975.</p>
+                    <button class="btn-detail" type="button">Xem chi tiết →</button>
+                </div>
+
+                <div class="module-card glass-card" onclick="openModal('w3')">
+                    <div class="watermark">03</div>
+                    <div class="card-header"><span class="status-pill">TUẦN 3</span></div>
+                    <h4 class="module-title">Làm chủ Prompting</h4>
+                    <p class="module-desc">Thử nghiệm 3 cấp độ câu lệnh với 3 tác vụ (tóm tắt bài đọc, giải thích cơ chế Attention, tạo câu hỏi trắc nghiệm) và đúc kết mô hình R-C-T-F-C.</p>
+                    <button class="btn-detail" type="button">Xem chi tiết →</button>
+                </div>
+
+                <div class="module-card glass-card" onclick="openModal('w4')">
+                    <div class="watermark">04</div>
+                    <div class="card-header"><span class="status-pill">TUẦN 4</span></div>
+                    <h4 class="module-title">Hợp tác nhóm trực tuyến</h4>
+                    <p class="module-desc">Phối hợp cùng Nhóm 11 (VNU1001 QHX11) qua Zalo, Google Docs và Google Drive cho chủ đề “Sử dụng Internet an toàn và có trách nhiệm”.</p>
+                    <button class="btn-detail" type="button">Xem chi tiết →</button>
+                </div>
+
+                <div class="module-card glass-card" onclick="openModal('w5')">
+                    <div class="watermark">05</div>
+                    <div class="card-header"><span class="status-pill">TUẦN 5</span></div>
+                    <h4 class="module-title">Infographic Hoàng thành Thăng Long</h4>
+                    <p class="module-desc">Kết hợp ChatGPT, DALL·E (Dreamina) và Canva AI thiết kế infographic “Hoàng thành Thăng Long – Dấu ấn nghìn năm lịch sử giữa lòng Hà Nội”.</p>
+                    <button class="btn-detail" type="button">Xem chi tiết →</button>
+                </div>
+
+                <div class="module-card glass-card" onclick="openModal('w6')">
+                    <div class="watermark">06</div>
+                    <div class="card-header"><span class="status-pill">TUẦN 6</span></div>
+                    <h4 class="module-title">Khí chất liêm chính</h4>
+                    <p class="module-desc">Tìm hiểu hướng dẫn dùng AI từ VNU-LIC, phản biện luận điểm lịch sử cùng AI và xây dựng bộ 8 nguyên tắc sử dụng AI có trách nhiệm kèm Infographic.</p>
+                    <button class="btn-detail" type="button">Xem chi tiết →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- CLOUD DRAWER (KHO LƯU TRỮ HỌC LIỆU) -->
+        <section id="cloud" class="pod glass-card fade-up">
+            <h3 class="pod-title"><span>📁</span> KHO LƯU TRỮ HỌC LIỆU</h3>
+            <h4 class="pod-subtitle">| Báo Cáo Dự Án Thành Phần (PDF)</h4>
+            <div class="file-grid">
+                <a href="Tuan1_BaoCao.pdf" class="file-btn" target="_blank" rel="noopener">📄 Minh chứng Dự án Tuần 1</a>
+                <a href="Tuan2_BaoCao.pdf" class="file-btn" target="_blank" rel="noopener">📄 Minh chứng Dự án Tuần 2</a>
+                <a href="Tuan3_BaoCao.pdf" class="file-btn" target="_blank" rel="noopener">📄 Minh chứng Dự án Tuần 3</a>
+                <a href="Tuan4_BaoCao.pdf" class="file-btn" target="_blank" rel="noopener">📄 Minh chứng Dự án Tuần 4</a>
+                <a href="Tuan5_BaoCao.pdf" class="file-btn" target="_blank" rel="noopener">📄 Minh chứng Dự án Tuần 5</a>
+                <a href="Tuan6_BaoCao.pdf" class="file-btn" target="_blank" rel="noopener">📄 Minh chứng Dự án Tuần 6</a>
+            </div>
+        </section>
+
+        <!-- PHẦN KẾT -->
+        <section id="conclusion" class="conclusion-box fade-up">
+            <h2>Chìa Khóa Mở Ra Tương Lai <span>📜</span></h2>
+            <div class="conclusion-content">
+                <p>Nhìn lại chặng đường 6 tuần của học phần Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo, mình thấy công nghệ số giúp việc học Lịch sử trở nên gọn gàng và trực quan hơn nhiều — từ việc sắp xếp thư mục tư liệu, tìm kiếm và thẩm định bài nghiên cứu Chiến tranh Lạnh, cho đến việc trực quan hóa dòng chảy nghìn năm Hoàng thành Thăng Long thành infographic.</p>
+                <p>Điều mình ghi nhớ nhất là <strong>vai trò chủ động và kiểm chứng nguồn tư liệu</strong>. AI có thể gợi ý khung bài, phản biện đa chiều hoặc tạo ảnh minh họa nhanh, nhưng với ngành Lịch sử và định hướng Lịch sử Đảng, niên đại, bối cảnh và tính xác thực luôn phải được đối chiếu lại từ sách chuyên khảo và tài liệu gốc đáng tin cậy.</p>
+                <p>Bộ hồ sơ này sẽ là nền tảng để mình tiếp tục rèn luyện, duy trì GPA giỏi và từng bước tiến gần hơn tới mục tiêu trở thành giảng viên chuyên ngành Lịch sử Đảng trong tương lai.</p>
+                <p class="signature">Nguyễn Hải Long</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- MODAL CHI TIẾT TỪNG MỤC -->
+    <div id="logModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-content">
+            <button class="close-btn" type="button" aria-label="Đóng" onclick="closeModal()">✕</button>
+            <p id="modal-subtitle" class="modal-sub"></p>
+            <h3 id="modal-title" class="modal-main-title"></h3>
+            <p class="modal-context">Nhật ký thực hành: <span id="modal-context">Nguyễn Hải Long</span></p>
+            <h4 class="log-title">| TIẾN TRÌNH CHI TIẾT</h4>
+            <div id="modal-logs"></div>
+            <div class="modal-pdf-row">
+                <a id="modal-pdf-link" class="btn-primary" href="#" target="_blank" rel="noopener">Mở báo cáo PDF ↗</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // Cuộn mượt và kích hoạt menu
+        const navLinks = document.querySelectorAll('.nav-links a');
+        document.querySelectorAll('.nav-links a, .actions a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const targetId = this.getAttribute('href');
+                if (targetId && targetId.startsWith('#')) {
+                    const targetEl = document.querySelector(targetId);
+                    if (targetEl) {
+                        e.preventDefault();
+                        navLinks.forEach(el => el.classList.remove('active'));
+                        const matchedNav = document.querySelector(`.nav-links a[href="${targetId}"]`);
+                        if (matchedNav) matchedNav.classList.add('active');
+                        window.scrollTo({
+                            top: targetEl.offsetTop - 95,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+
+        // Cập nhật mục đang xem khi cuộn trang
+        const observedSections = document.querySelectorAll('main section[id]');
+        const navObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = '#' + entry.target.id;
+                    navLinks.forEach(link => {
+                        link.classList.toggle('active', link.getAttribute('href') === id);
+                    });
+                }
+            });
+        }, { rootMargin: '-28% 0px -56% 0px' });
+        observedSections.forEach(sec => navObserver.observe(sec));
+
+        // Hiệu ứng Fade-up khi cuộn
+        const fadeElements = document.querySelectorAll('.fade-up');
+        const appearObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+        fadeElements.forEach(el => appearObserver.observe(el));
+
+        // Dữ liệu chi tiết trích từ 6 báo cáo thực tế của Nguyễn Hải Long
+        const logsData = {
+            'w1': {
+                subtitle: "NHẬT KÝ TUẦN 1",
+                title: "Tổ chức không gian số",
+                pdf: "Tuan1_BaoCao.pdf",
+                logs: [
+                    "Mở File Explorer, truy cập ổ đĩa data (D:) và khởi tạo thư mục gốc ThucHanh_NguyenHaiLong cùng thư mục con TaiLieu (19/10/2026).",
+                    "Tạo tệp văn bản GhiChu.txt và sử dụng lệnh Rename để đổi tên thành GhiChuQuanTrong.txt chuẩn xác.",
+                    "Thực hiện thao tác Copy & Paste bản sao GhiChuQuanTrong.txt vào TaiLieu; tạo mục DiChuyen.txt và Cut & Paste sang TaiLieu.",
+                    "Xóa tạm GhiChuQuanTrong.txt vào Thùng rác, xóa vĩnh viễn DiChuyen.txt bằng Shift + Delete, sau đó khôi phục lại GhiChuQuanTrong.txt bằng lệnh Khôi phục (Restore)."
+                ]
+            },
+            'w2': {
+                subtitle: "NHẬT KÝ TUẦN 2",
+                title: "Thẩm định tư liệu lịch sử",
+                pdf: "Tuan2_BaoCao.pdf",
+                logs: [
+                    "Chủ đề: “Tác động của mâu thuẫn Liên Xô – Trung Quốc đối với cuộc kháng chiến chống Mỹ của Việt Nam (1956–1975)”.",
+                    "Tìm kiếm trên Google Scholar/DOI, Cambridge, Oxford, Taylor & Francis và MIT Press với các từ khóa tiếng Anh và tiếng Việt chuyên ngành Chiến tranh Lạnh.",
+                    "Thu thập, chấm điểm và xếp hạng 12 nguồn học thuật uy tín (Radchenko 2024, You 2023, Path 2011 & 2016, Mehta 2012, Shao & Zhang 2019, Luong 2024, Li 2019, Khoo 2011, Furuta 1990, Luong & Hoang 2025, Cambridge History of the Vietnam War) theo chuẩn Harvard.",
+                    "Tổng hợp luận điểm về vai trò chủ động cân bằng ngoại giao của Việt Nam giữa cạnh tranh viện trợ và sức ép chính trị từ hai nước lớn."
+                ]
+            },
+            'w3': {
+                subtitle: "NHẬT KÝ TUẦN 3",
+                title: "Làm chủ nghệ thuật Prompting",
+                pdf: "Tuan3_BaoCao.pdf",
+                logs: [
+                    "Thử nghiệm 3 phiên bản prompt (Cơ bản → Cải tiến → Nâng cao) cho 3 tác vụ học tập cốt lõi.",
+                    "Tác vụ 1: Tóm tắt nghiên cứu về tác động của mạng xã hội đến sự tập trung của sinh viên (n=420), áp dụng Role Prompting + Chain-of-Thought + ràng buộc không suy diễn ngoài văn bản.",
+                    "Tác vụ 2: Giải thích cơ chế “Attention” trong AI bằng phương pháp Feynman 4 phần (ví dụ câu dịch thuật “Con mèo không qua đường vì nó quá mệt”).",
+                    "Tác vụ 3: Tạo 4 câu hỏi trắc nghiệm tình huống về đạo đức AI phân bổ theo thang Bloom; đúc kết mô hình 5 nguyên tắc R-C-T-F-C."
+                ]
+            },
+            'w4': {
+                subtitle: "NHẬT KÝ TUẦN 4",
+                title: "Hợp tác nhóm trực tuyến",
+                pdf: "Tuan4_BaoCao.pdf",
+                logs: [
+                    "Tham gia Nhóm 11 (lớp VNU1001 QHX11, 5 thành viên) thực hiện chủ đề “Sử dụng Internet an toàn và có trách nhiệm”.",
+                    "Phụ trách biên soạn mục “Cách sử dụng mạng xã hội an toàn, ứng xử văn minh và nhận biết tin giả” trực tiếp trên Google Docs dùng chung.",
+                    "Phối hợp qua Zalo (ghim link Docs, tạo bình chọn chọn nội dung và cập nhật tiến độ) và Google Drive (thư mục Nhóm 11-Bài tập nhóm gồm Bản thảo nội dung, minh chứng, tài liệu khảo sát).",
+                    "Giải quyết 3 khó khăn về thống nhất giờ họp, tránh chồng chéo khi sửa chung Google Docs và phân loại phiên bản tệp trên Drive."
+                ]
+            },
+            'w5': {
+                subtitle: "NHẬT KÝ TUẦN 5",
+                title: "Infographic Hoàng thành Thăng Long",
+                pdf: "Tuan5_BaoCao.pdf",
+                logs: [
+                    "Xây dựng dự án truyền thông lịch sử “Hoàng thành Thăng Long – Dấu ấn nghìn năm lịch sử giữa lòng Hà Nội” hướng đến học sinh, sinh viên và người yêu di sản.",
+                    "Phối hợp 3 công cụ AI: ChatGPT xây dựng 5 nội dung trọng tâm & dòng thời gian 1010–2010 rồi rút gọn dưới 25 từ/ý; Dreamina AI tạo hình minh họa kinh thành thời Lý, Điện Kính Thiên và khu khảo cổ 18 Hoàng Diệu; Canva AI dựng bố cục dọc tông vàng đồng – đỏ trầm – nâu cổ.",
+                    "Nhận thức rõ hình ảnh AI tạo chỉ dùng để minh họa sáng tạo, không thay thế tư liệu lịch sử xác thực; cần kiểm chứng niên đại và sự kiện qua nguồn di sản chính thống."
+                ]
+            },
+            'w6': {
+                subtitle: "NHẬT KÝ TUẦN 6",
+                title: "Khí chất liêm chính học thuật",
+                pdf: "Tuan6_BaoCao.pdf",
+                logs: [
+                    "Nghiên cứu hướng dẫn sử dụng AI trong học tập từ Trung tâm Thư viện và Tri thức số – ĐHQGHN (VNU-LIC), nhấn mạnh tính minh bạch và vai trò chủ động của người học.",
+                    "Thực hành 5 bước prompt minh họa cho bài trình bày ngắn về mâu thuẫn Liên Xô – Trung Quốc đối với cuộc kháng chiến chống Mỹ (từ xác định hướng tiếp cận, lập bố cục, làm rõ khái niệm đến phản biện đa chiều).",
+                    "Phân tích ranh giới hỗ trợ – gian lận, sở hữu trí tuệ – trích dẫn gốc (không dùng tên AI thay cho tư liệu lịch sử) và thiết lập Bộ 8 nguyên tắc cá nhân kèm Infographic “Sử dụng AI có trách nhiệm trong học thuật”."
+                ]
+            }
+        };
+
+        const modal = document.getElementById("logModal");
+        function openModal(weekKey) {
+            const data = logsData[weekKey];
+            if (data) {
+                document.getElementById("modal-subtitle").textContent = data.subtitle;
+                document.getElementById("modal-title").textContent = data.title;
+                document.getElementById("modal-pdf-link").href = data.pdf;
+                
+                const logsContainer = document.getElementById("modal-logs");
+                logsContainer.innerHTML = ""; 
+                data.logs.forEach(log => {
+                    const div = document.createElement("div");
+                    div.className = "log-item";
+                    div.textContent = log;
+                    logsContainer.appendChild(div);
+                });
+                modal.style.display = "block";
+                document.body.style.overflow = "hidden";
+            }
+        }
+        function closeModal() {
+            modal.style.display = "none";
+            document.body.style.overflow = "auto";
+        }
+        window.addEventListener("click", function(e) { if (e.target == modal) closeModal(); });
+        window.addEventListener("keydown", function(e) { if (e.key === "Escape" && modal.style.display === "block") closeModal(); });
+    </script>
+</body>
+</html>
